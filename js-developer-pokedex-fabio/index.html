@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex - JavaScript Developer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Pokédex</h1>
+            <p>Explore o mundo dos Pokémon</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="search-section">
+                <input type="text" id="search-input" placeholder="Digite o nome ou número do Pokémon..." aria-label="Buscar Pokémon">
+                <button id="search-btn">Buscar</button>
+                <button id="random-btn">Aleatório</button>
+            </div>
+
+            <div class="pokedex">
+                <div class="pokedex-left">
+                    <div class="pokedex-screen">
+                        <div class="screen-content">
+                            <img id="pokemon-image" src="" alt="Imagem do Pokémon" style="display: none;">
+                            <div id="loading" class="loading" style="display: none;">Carregando...</div>
+                            <div id="error-message" class="error-message" style="display: none;">Pokémon não encontrado!</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pokedex-controls">
+                        <div class="controls-top">
+                            <div class="light is-sky is-big"></div>
+                            <div class="light is-red"></div>
+                            <div class="light is-yellow"></div>
+                            <div class="light is-green"></div>
+                        </div>
+                        
+                        <div class="controls-bottom">
+                            <div class="d-pad">
+                                <button class="d-pad-up" id="prev-pokemon">↑</button>
+                                <button class="d-pad-down" id="next-pokemon">↓</button>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button class="btn-action" id="audio-btn">Áudio</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pokedex-right">
+                    <div class="pokemon-info">
+                        <h2 id="pokemon-name">---</h2>
+                        <p class="pokemon-id">#<span id="pokemon-id">---</span></p>
+                        
+                        <div class="pokemon-types" id="pokemon-types">
+                            <!-- Types will be inserted here -->
+                        </div>
+                        
+                        <div class="pokemon-stats">
+                            <h3>Estatísticas</h3>
+                            <div id="pokemon-stats">
+                                <!-- Stats will be inserted here -->
+                            </div>
+                        </div>
+                        
+                        <div class="pokemon-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Altura:</span>
+                                <span class="detail-value" id="pokemon-height">---</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Peso:</span>
+                                <span class="detail-value" id="pokemon-weight">---</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Habilidades:</span>
+                                <span class="detail-value" id="pokemon-abilities">---</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Desenvolvido para o desafio de projeto da <a href="https://www.dio.me/" target="_blank">DIO</a> | 
+            <a href="https://github.com/digitalinnovationone/js-developer-pokedex" target="_blank">Repositório Original</a></p>
+            <p>Dados providos por <a href="https://pokeapi.co/" target="_blank">PokéAPI</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

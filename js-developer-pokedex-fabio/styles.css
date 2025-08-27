@@ -1,0 +1,370 @@
+/* Estilos Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 2rem;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header */
+.header {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 1.5rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    font-family: 'Oxanium', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #ffcb05;
+    text-shadow: 3px 3px 0 #2a75bb;
+}
+
+.header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Área de Busca */
+.search-section {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+#search-input {
+    padding: 12px 15px;
+    border: 2px solid #2a75bb;
+    border-radius: 25px;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 400px;
+    outline: none;
+}
+
+#search-input:focus {
+    box-shadow: 0 0 0 3px rgba(42, 117, 187, 0.3);
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+#search-btn {
+    background-color: #2a75bb;
+    color: white;
+}
+
+#search-btn:hover {
+    background-color: #1c5a9c;
+}
+
+#random-btn {
+    background-color: #ffcb05;
+    color: #333;
+}
+
+#random-btn:hover {
+    background-color: #e6b800;
+}
+
+/* Pokédex */
+.pokedex {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, #d30000, #b00000);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .pokedex {
+        flex-direction: row;
+    }
+}
+
+.pokedex-left {
+    flex: 1;
+    padding: 20px;
+}
+
+.pokedex-right {
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+    .pokedex-right {
+        margin-top: 0;
+        margin-left: 20px;
+    }
+}
+
+/* Tela da Pokédex */
+.pokedex-screen {
+    background-color: #8bbcce;
+    border: 8px solid #3d7dca;
+    border-radius: 10px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#pokemon-image {
+    max-width: 90%;
+    max-height: 90%;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.loading, .error-message {
+    font-family: 'Oxanium', cursive;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.error-message {
+    color: #d32f2f;
+}
+
+/* Controles da Pokédex */
+.pokedex-controls {
+    margin-top: 20px;
+}
+
+.controls-top {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.light {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.is-sky { background-color: #4fc3f7; }
+.is-red { background-color: #f44336; }
+.is-yellow { background-color: #ffeb3b; }
+.is-green { background-color: #4caf50; }
+.is-big { width: 30px; height: 30px; }
+
+.controls-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.d-pad {
+    display: grid;
+    grid-template-areas: 
+        ". up ."
+        "left center right"
+        ". down .";
+    gap: 5px;
+}
+
+.d-pad-up { grid-area: up; }
+.d-pad-down { grid-area: down; }
+
+.d-pad button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #333;
+    color: white;
+    border-radius: 5px;
+}
+
+.d-pad button:hover {
+    background-color: #555;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-action {
+    background-color: #333;
+    color: white;
+    padding: 10px 15px;
+}
+
+.btn-action:hover {
+    background-color: #555;
+}
+
+/* Informações do Pokémon */
+.pokemon-info h2 {
+    font-family: 'Oxanium', cursive;
+    text-transform: capitalize;
+    color: #2a75bb;
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+}
+
+.pokemon-id {
+    color: #666;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.pokemon-types {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.type-badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.pokemon-stats {
+    margin-bottom: 20px;
+}
+
+.pokemon-stats h3 {
+    margin-bottom: 10px;
+    color: #333;
+    border-bottom: 2px solid #ffcb05;
+    padding-bottom: 5px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.stat-name {
+    text-transform: capitalize;
+    color: #555;
+}
+
+.stat-value {
+    font-weight: 500;
+}
+
+.stat-bar {
+    height: 8px;
+    background-color: #eee;
+    border-radius: 4px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background-color: #4caf50;
+    border-radius: 4px;
+}
+
+.pokemon-details {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.detail-label {
+    font-weight: 500;
+    color: #555;
+}
+
+.detail-value {
+    text-transform: capitalize;
+}
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    text-align: center;
+    color: white;
+}
+
+.footer a {
+    color: #ffcb05;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Animações */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading {
+    animation: blink 1.5s infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#pokemon-image {
+    animation: fadeIn 0.5s ease-in;
+}
